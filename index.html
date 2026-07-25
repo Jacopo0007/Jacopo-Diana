@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacopo Diana — Sviluppo Software & Formazione IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #090a0f;
+            --card-bg: rgba(18, 20, 28, 0.75);
+            --card-border: rgba(56, 189, 248, 0.2);
+            --accent-cyan: #38bdf8;
+            --accent-cyan-light: #7dd3fc;
+            --accent-blue: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Tech Grid Background Pattern */
+        .tech-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Ambient Glow Effect */
+        .bg-glow {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(2, 132, 199, 0.05) 50%, transparent 80%);
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        .logo-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            background: rgba(255,255,255,0.05);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .cta-btn-header {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-cyan-light);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .cta-btn-header:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--accent-cyan-light);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 28px;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-badge::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent-cyan);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 15px var(--accent-cyan); }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: #090a0f;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 25px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(56, 189, 248, 0.08);
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Container & Cards */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .section-title h2 span {
+            color: var(--accent-cyan);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 45px 35px;
+            position: relative;
+            backdrop-filter: blur(16px);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            opacity: 0.3;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(56, 189, 248, 0.15);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+            height: 4px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-cyan-light);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            align-self: flex-start;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .features-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .features-list li::before {
+            content: "›";
+            position: absolute;
+            left: 2px;
+            top: -2px;
+            color: var(--accent-cyan);
+            font-size: 1.4rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin-bottom: 25px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .price-tag span {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-btn {
+            display: block;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-btn {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: #090a0f;
+            border-color: transparent;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Features / Why me section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 40px 30px;
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .feature-box:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-5px);
+            background: rgba(25, 28, 40, 0.8);
+        }
+
+        .feature-icon {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .feature-box h4 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            background: rgba(5, 6, 10, 0.7);
+        }
+
+        footer span {
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tech-grid"></div>
+    <div class="bg-glow"></div>
+
+    <header>
+        <div class="logo">
+            Jacopo <span>Diana</span>
+            <span class="logo-code">{dev & tutor}</span>
+        </div>
+        <a href="#contatti" class="cta-btn-header">Richiedi Contatto</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badge">SYSTEM.ONLINE // READY TO BUILD</div>
+        <h1>Progetto la tua presenza online e <span>formo i developer di domani.</span></h1>
+        <p>Dallo sviluppo di interfacce web ultra-veloci pensate per convertire, fino a percorsi di formazione altamente pratici nel mondo della programmazione. Niente compromessi, solo codice pulito e risultati misurabili.</p>
+        <div class="hero-buttons">
+            <a href="#servizi" class="btn-primary">Scopri le Soluzioni</a>
+            <a href="#contatti" class="btn-secondary">Parla con me su WhatsApp</a>
+        </div>
+    </section>
+
+    <div class="container" id="servizi">
+        <div class="section-title">
+            <h2>Ecosistema di <span>Servizi</span></h2>
+            <p>Scegli la soluzione più adatta ai tuoi obiettivi. Lavoro su misura per garantirti scalabilità, performance tecniche e design d'impatto.</p>
+        </div>
+
+        <div class="grid-2">
+            <!-- Servizio 1: Siti Web Base -->
+            <div class="card">
+                <div>
+                    <span class="card-tag">01 // Landing & Showcase</span>
+                    <h3>Sviluppo Siti Web & Landing Page</h3>
+                    <p>Realizzo siti web vetrina e landing page ad altissima conversione. Architettura SEO-friendly e tempi di caricamento fulminei per trasformare i visitatori in clienti reali.</p>
+                    <ul class="features-list">
+                        <li>Design moderno e UI/UX studiata per l'utente</li>
+                        <li>Perfetta ottimizzazione per smartphone (Mobile-First)</li>
+                        <li>Integrazione rapida di WhatsApp, form e Analytics</li>
+                        <li>Struttura tecnica SEO per dominare i motori di ricerca</li>
+                        <li>Sicurezza SSL e performance estreme incluse</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="price-tag">€249 <span>/ a partire da</span></div>
+                    <a href="https://wa.me/?text=Ciao%20Jacopo,%20vorrei%20informazioni%20sullo%20sviluppo%20di%20un%20sito%20web%20o%20una%20landing%20page." target="_blank" class="card-btn">Inizia il Progetto</a>
+                </div>
+            </div>
+
+            <!-- Servizio 2: E-commerce -->
+            <div class="card">
+                <div>
+                    <span class="card-tag">02 // E-commerce & Web App</span>
+                    <h3>Piattaforme E-commerce & App</h3>
+                    <p>Sviluppo negozi online robusti e scalabili, o web app su misura per automatizzare i processi aziendali. Costruite per gestire traffico elevato e garantire transazioni fluide.</p>
+                    <ul class="features-list">
+                        <li>Gestione completa di catalogo, carrello e spedizioni</li>
+                        <li>Integrazione dei gateway di pagamento più sicuri (Stripe, PayPal)</li>
+                        <li>Pannello di controllo intuitivo per gestire gli ordini in autonomia</li>
+                        <li>Architettura dati scalabile pronta per espandersi nel tempo</li>
+                        <li>Supporto tecnico e assistenza post-lancio inclusa</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="price-tag">€699 <span>/ a partire da</span></div>
+                    <a href="https://wa.me/?text=Ciao%20Jacopo,%20vorrei%20informazioni%20sulla%20creazione%20di%20un%20E-commerce%20o%20Web%20App." target="_blank" class="card-btn">Richiedi Preventivo</a>
+                </div>
+            </div>
+
+            <!-- Servizio 3: Lezioni IT -->
+            <div class="card">
+                <div>
+                    <span class="card-tag">03 // Tech Tutoring</span>
+                    <h3>Lezioni di Programmazione & IT</h3>
+                    <p>Percorsi di formazione one-to-one per imparare a programmare partendo da zero o per superare esami universitari complessi, con un approccio basato sul problem solving reale.</p>
+                    <ul class="features-list">
+                        <li>Mastering dei linguaggi principali (Python, HTML/CSS, JS, C++)</li>
+                        <li>Studio profondo di algoritmi, logica e strutture dati</li>
+                        <li>Preparazione intensiva per verifiche, esami o test d'ingresso</li>
+                        <li>Risoluzione guidata di bug e sviluppo di mini-progetti pratici</li>
+                        <li>Orari flessibili con sessioni online registrate a tua disposizione</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="price-tag">€25 <span>/ ora</span></div>
+                    <a href="https://wa.me/?text=Ciao%20Jacopo,%20vorrei%20prenotare%20delle%20lezioni%20di%20programmazione." target="_blank" class="card-btn">Prenota la tua Lezione</a>
+                </div>
+            </div>
+
+            <!-- Servizio 4: Consulenza -->
+            <div class="card">
+                <div>
+                    <span class="card-tag">04 // IT Consulting</span>
+                    <h3>Consulenza Tech & Ottimizzazione</h3>
+                    <p>Analizzo a fondo il tuo sito web esistente per scovare colli di bottiglia, problemi SEO o vulnerabilità, fornendoti un piano d'azione mirato per dominare Google e battere la concorrenza.</p>
+                    <ul class="features-list">
+                        <li>Audit completo delle performance (Google Core Web Vitals)</li>
+                        <li>Analisi tecnica SEO profonda e strategia di posizionamento</li>
+                        <li>Revisione avanzata del codice sorgente e bug fixing rapido</li>
+                        <li>Ottimizzazione dei tassi di conversione (CRO)</li>
+                        <li>Report dettagliato con roadmap strategica passo dopo passo</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="price-tag">€49 <span>/ consulenza</span></div>
+                    <a href="https://wa.me/?text=Ciao%20Jacopo,%20vorrei%20una%20consulenza%20tecnica/SEO%20per%20il%20mio%20progetto." target="_blank" class="card-btn">Richiedi un Audit</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title" style="margin-top: 100px;">
+            <h2>I Pilastri del mio <span>Metodo</span></h2>
+            <p>Perché affidarsi a me per la tua transizione digitale o la tua formazione.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-icon">// 01_Codice_Pulito</div>
+                <h4>Zero Compromessi sulla Qualità</h4>
+                <p>Sviluppo soluzioni personalizzate e ottimizzate fino all'ultima riga di codice. Non mi affido a builder pesanti o template lenti, ma garantisco standard qualitativi eccellenti per performance al top.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">// 02_Velocità_Esecuzione</div>
+                <h4>Efficienza e Rispetto dei Tempi</h4>
+                <p>Nel mondo digitale il tempo è un asset critico. Garantisco tempistiche di consegna serrate, pianificazione rigorosa e una comunicazione trasparente in ogni singola fase dello sviluppo.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">// 03_Formazione_Pratica</div>
+                <h4>Orientamento al Risultato (Tutoring)</h4>
+                <p>Nelle mie lezioni non troverai solo noiosa teoria sterile: ti insegno a pensare concretamente come un vero ingegnere del software, affrontando sfide di logica e scenari del mondo reale.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contatti">
+        <p>Jacopo Diana &copy; 2026 &mdash; <span>// Software Engineering & Tutoring</span><br><br>Sviluppo web di livello superiore e formazione informatica su misura.<br>Contattami su WhatsApp per trasformare la tua idea in codice funzionante.</p>
+    </footer>
+
+</body>
+</html>
